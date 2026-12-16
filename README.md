@@ -2,8 +2,8 @@
 
 私人的代码规范文档。
 
-+   [C++](./cpp)。
++   [C++](cpp.md)。
 
 # LICENSE
 
-本项目遵循 [MIT](./LICENSE) 开源协议。
+本项目遵循 [MIT](LICENSE.txt) 开源协议。
