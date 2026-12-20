@@ -4,7 +4,7 @@
 
 ## 禁止的内容
 
-+   空白使用空格，禁止制表符。
++   缩进、对齐和空白使用空格，禁止制表符。
 +   禁用 `goto`。
 +   枚举类型使用 `enum class`，禁用 `enum`。
 +   联合体类型使用 `std::variant`，禁用 `union`。
@@ -17,7 +17,7 @@
 
 +   项目目录和代码文件：`all_lower`。
 +   声明性作用域（`namespace`、`extern`、`export`）：`all_lower`。
-+   自定义类型（`class`、`struct`、`enum class`、`std::variant`）：`UpperCamelCase_UnderscoreTolerant`。
++   自定义类型（`class`、`struct`、`enum class`、`std::variant`）和类型别名：`UpperCamelCase_UnderscoreTolerant`。
 +   枚举类型内部枚举器：`UpperCamelCase`。
 +   自定义类型内部 `public` 元素：`all_lower`，非 `public` 元素：`m_` + `all_lower`。
 +   编译期常量：`UpperCamelCase`。
@@ -54,14 +54,14 @@
     \n
     private_elements...
     \n
-    };
+    }
     \n\n\n
     // 有名命名空间
     namespace ns {
     \n
     public_elements...
     \n
-    };
+    }
     ```
     
 +   使用外部命名空间的内容使用带 `::` 完整名称，禁止 `using namespace xxx;` 或 `using` 命名空间内指定内容；若完整名称过长，允许使用 `using` 临时赋予别名。
@@ -124,21 +124,21 @@
     public:
         elements...
     \n
-    }
+    };
     // 结构
     struct Struct
     {
         variables...
     \n
         struct_destruct_functions...
-    }
+    };
     // 枚举
     enum class Enum
     {
-        key1        = value1,
-        keys...
-        longest_key = value,
-    }
+        Key1       = value1,
+        Keys...,
+        LongestKey = value,
+    };
     ```
     
 +   类和结构内部禁止声明 `static` 和 `constexpr` 修饰的成员变量和函数，这些内容应声明于对应的 `.cpp` 文件中的匿名命名空间内。
@@ -154,7 +154,8 @@
     布尔类型变量初始化默认值设为 `false`。
     其它类型变量初始化默认值时调用其无参构造函数或空列表构造。
 +   若变量初始化后不应该被修改或不会被修改，应使用 `const` 修饰。
-+   对于基础数据类型，禁止使用 `auto` 进行类型声明；对于复杂数据类型，若变量类型明显，可以使用 `auto`；若使用了类型转换，无论数据类型必须使用 `auto`。
++   若使用了类型转换后的值对变量进行初始化，应使用 `auto`；否则尽在变量类型明显且非基础数据类型时使用 `auto`。
+
 +   变量声明即初始化时，优先使用花括号而非等于号；特殊地，使用 `auto` 声明变量并初始化时，使用等于号。
 +   对于指针类型和引用类型，每条语句仅可声明一个变量；指针和引用的 `*` 和 `&` 标识与类型而不是变量相结合。
 +   `volatile` 和 `const` 限定符与变量类型的顺序为 `volatile const Type`。
@@ -173,7 +174,7 @@
 
 ## 函数与 Lambda
 
-+   函数声明时，若函数具有返回值且返回值不为 `void`，使用尾置返回类型写法；Lambda 始终使用尾至返回类型写法，`->` 两侧空格。
++   函数声明时，若函数具有返回值且返回值不为 `void`，使用尾置返回类型写法；Lambda 始终使用尾至返回类型写法（含返回值为 `void`），`->` 两侧空格。
 +   若函数具有返回值且返回值不为 `void`，且返回值不可忽略，使用 `[[nodiscard]]` 标注。
 +   派生类重写基类函数（含析构函数）时，应使用 `override` 修饰。
 +   类的成员函数不修改成员变量时，应使用 `const` 修饰。
@@ -192,7 +193,7 @@
     );
     ```
 +   函数之间空一行。
-+   函数返回值可能为空值或非法值时，使用 `std::opional` 和 `std::expected` 而非特殊值。
++   函数返回值可能为空值或非法值时，使用 `std::optional` 和 `std::expected` 而非特殊值。
 +   `main` 函数末尾的 `return 0;` 应省略。
 
 ## 控制语句
@@ -269,7 +270,7 @@
     ```cpp
     Type ans = code1
              + (code2
-                 + code3 
+                 + code3
                  + code4)
              + code5;
     ```
