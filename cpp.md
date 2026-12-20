@@ -21,19 +21,18 @@
 
 ## 命名约定
 
-+   项目目录名和代码文件名：`all_lower`。
-+   `namespace`、`extern`、`export` 等声明性作用域名：`all_lower`。
-+   `class`、`struct`、`enum class` 等自定义类型名：`UpperCamelCase_UnderscoreTolerant`。
-+   `enum class` 自定义枚举类型内部枚举值名：`UpperCamelCase`。
-+   自定义类型内部的 `public` 字段名：`all_lower`。
-+   自定义类型内部的非 `public` 字段名：`m_` + `all_lower`。
-+   `constexpr` 修饰的编译期常量名：`UpperCamelCase`。
-+   `define` 宏定义名：`ALL_UPPER`。
-+   函数（含 Lambda）名：`all_lower`。
-+   函数（含 Lambda）参数名：`all_lower`。
-+   `using` 类型别名：`UpperCamelCase`。
-+   `template` 模板形参类型名：`UpperCamelCase`。
-+   其余普通变量名：`all_lower`。
++   项目目录和代码文件：`all_lower`。
++   声明性作用域（`namespace`、`extern`、`export`）：`all_lower`。
++   自定义类型（`class`、`struct`、`enum class`、`std::variant`）：`UpperCamelCase_UnderscoreTolerant`。
++   枚举类型内部枚举器：`UpperCamelCase`。
++   自定义类型内部 `public` 元素：`all_lower`，非 `public` 元素：`m_` + `all_lower`。
++   编译期常量：`UpperCamelCase`。
++   宏定义：`ALL_UPPER`。
++   函数（含 Lambda）：`all_lower`。
++   函数（含 Lambda）参数：`all_lower`。
++   类型别名：`UpperCamelCase`。
++   模板形参类型：`UpperCamelCase`。
++   未规定的其余普通变量名：`all_lower`。
 +   专有名词：保持不变**（高优先级）**。
 
 ## 导入指令
