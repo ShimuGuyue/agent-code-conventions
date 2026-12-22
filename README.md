@@ -1,4 +1,4 @@
-# smgy-code_standard_docments
+# ShimuGuyue / agent-code-conventions
 
 私人的代码格式化和 AI Agent 工作要求等规范文档。可用于 AI Agent 协作中作为 AI 的编码规范使用，以及辅助进行详细的代码格式化等格式检查。
 
